@@ -474,37 +474,38 @@
 
     // Adapter catalog — injected LIVE from the repo.protequ.com container
     // registry by .github/scripts/build-adapters-page.mjs at build time.
-    // Each adapter's `category` is the org.protequ.category OCI label.
+    // Each adapter's `categories` are the values of the org.protequ.category
+    // OCI label; an adapter with several is listed under each of them.
     const adapters = [
-      { id: 'pqdominus', category: 'intrusion,access', name: 'Abbas Dominus 3', vendor: 'Abbas', description: 'Dominus3 hybrid intrusion + access platform via the Outdom2 SDK — subsystems, concentrators, detectors, keypads, doors and relay outputs.', capabilities: ['partitions', 'access'] },
-      { id: 'pqdominusmillenium', category: 'intrusion', name: 'Abbas Dominus Millenium', vendor: 'Abbas', inDevelopment: true, prerelease: true, description: 'Dominus Millenium intrusion and access panels over the DomiLine protocol through a network converter — subsystems, bus lines, modules, detectors, outputs, readers and doors.', capabilities: ['timeSync', 'partitions', 'outputs'] },
-      { id: 'pqademco', category: 'intrusion,access', name: 'Ademco Galaxy Smart', vendor: 'Honeywell Ademco', description: 'Galaxy Smart intrusion panel with on-bus card readers, keypads and DCM doors — partitions, zones, outputs and access control over a single TCP link.', capabilities: ['timeSync', 'partitions', 'access'] },
-      { id: 'pqaxis', category: 'cctv', name: 'Axis Camera', vendor: 'Axis', inDevelopment: true, prerelease: true, description: 'Axis network cameras via VAPIX: live and recorded RTSP, snapshots, and license-plate access.', capabilities: ['rtsp', 'access'] },
-      { id: 'pqaxxonone', category: 'cctv', name: 'Axxon One', vendor: 'AxxonSoft', description: 'AxxonSoft Axxon One VMS via its HTTP API: camera and camera-group discovery, live video through RTSP, snapshots, camera events and PQ-side arming of camera groups. PTZ, presets and archive playback are built from the vendor document, not yet verified on a device.', capabilities: ['rtsp', 'partitions', 'analytics', 'ptz'] },
-      { id: 'pqcctvsim', category: 'cctv', name: 'CCTV Simulator', vendor: 'Protequ', demo: true, description: 'Virtual NVR with cameras and channels that generates motion, recording, streaming, quality and analytics events on a schedule — for demos and UI testing.', capabilities: ['ptz', 'analytics'] },
-      { id: 'pqdahua', category: 'cctv', name: 'Dahua CCTV/NVR', vendor: 'Dahua Technology', description: 'Dahua NVRs, PoE cameras and ANPR cameras via Dahua HTTP CGI v3.98 — Digest auth, live RTSP, playback, PTZ, snapshots, alarm outputs, licence-plate allow-list synchronisation and plate-read access events.', capabilities: ['timeSync', 'rtsp', 'ptz', 'outputs', 'access'] },
-      { id: 'pqbackup', category: 'module', name: 'DB Backup', vendor: 'Protequ', description: 'Scheduled PostgreSQL backup & restore for PQ', capabilities: [] },
-      { id: 'pqhanwha', category: 'cctv', name: 'Hanwha CCTV', vendor: 'Hanwha Vision', description: 'Hanwha Wisenet cameras/NVRs via native SUNAPI (stw-cgi HTTP Digest) — live & playback streaming, PTZ presets, alarm I/O, motion & analytics events (with object class), analytics arm/disarm.', capabilities: ['timeSync', 'rtsp', 'ptz'] },
-      { id: 'pqhidaero', category: 'access', name: 'HID Aero', vendor: 'HID Global', description: 'X1100 intelligent controller with X100/X200/X300 SIO modules — OSDP & Wiegand readers, monitor & control points, anti-passback, TLS and AES-encrypted RS-485.', capabilities: ['timeSync', 'firmware', 'access', 'osdp'] },
-      { id: 'pqhidamico', category: 'access', name: 'HID Amico', vendor: 'HID Global', description: 'HID Amico VL35LF and VL70LF facial-recognition access terminals over their HTTP/JSON API — face, card, PIN and QR identification, terminal and EAM door relays, alarm zones and inputs. Faces are enrolled once and uploaded to every reader the person may use.', capabilities: ['timeSync', 'access', 'biometric'] },
-      { id: 'pqhikvision', category: 'cctv', name: 'Hikvision CCTV', vendor: 'Hikvision Digital Technology', description: 'NVRs and DeepinMind cameras via Hikvision ISAPI REST — live & playback streaming, PTZ presets, alarm I/O, motion & analytics events.', capabilities: ['timeSync', 'rtsp', 'ptz'] },
-      { id: 'pqmbsecure', category: 'intrusion', name: 'Honeywell MB-Secure', vendor: 'Honeywell', inDevelopment: true, prerelease: true, description: 'In development. Honeywell MB-Secure panels over their ISOM interface — partitions, detector groups, inputs, outputs, doors and card readers — with persons, cards and PINs managed through the IQ MultiAccess server.', capabilities: ['timeSync', 'partitions', 'outputs', 'access'] },
-      { id: 'pqhoneywell', category: 'intrusion', name: 'Honeywell Vista', vendor: 'Honeywell', description: 'Vista 128BPT and 250BPT alarm panels over RS232 to TCP — ASCII line protocol, 8 partitions, up to 250 zones, keypad and output control.', capabilities: ['timeSync', 'partitions', 'outputs'] },
-      { id: 'pqjablotron', category: 'intrusion', name: 'Jablotron JA-121T', vendor: 'Jablotron Alarms', description: 'JA-101K / JA-103K / JA-107K central units via the JA-121T RS-485 to TCP bridge — push events, arming, PG outputs and peripheral state.', capabilities: ['partitions', 'outputs'] },
-      { id: 'pqlitesmhu', category: 'fire', name: 'LITES MHU116/117', vendor: 'LITES Liberec', inDevelopment: true, description: 'In development. LITES MHU116/MHU117 fire alarm control panel (EPS) — native protocol v1.13.', capabilities: ['fire-panel', 'fire-points', 'event-history'] },
-      { id: 'pqmigration', category: 'module', name: 'Migration', vendor: 'Protequ', inDevelopment: true, prerelease: true, description: 'Migration from other access control systems into PQ', capabilities: [] },
-      { id: 'pqmilestone', category: 'cctv', name: 'Milestone VMS', vendor: 'Milestone', description: 'Milestone XProtect via Open Network Bridge: live/VOD RTSP, snapshots, PTZ.', capabilities: ['rtsp', 'ptz'] },
-      { id: 'pqmonitor', category: 'module', name: 'Monitoring & Visualization', vendor: 'Protequ', description: 'Centralized monitoring and visualization dashboard for PQ', capabilities: [] },
-      { id: 'pqparadox', category: 'intrusion,access', name: 'Paradox EVO', vendor: 'Paradox Security', description: 'EVO48 / EVO192 panels via IP150+ module — AES-128 encrypted TCP, buffered event log, partitions, zones, PGM outputs and bus modules.', capabilities: ['timeSync', 'partitions', 'outputs'] },
-      { id: 'pq-tools', category: 'module', name: 'PQ SDK Tooling', vendor: 'Protequ', description: 'Tools for developing, certifying and documenting PQ adapters.', capabilities: [] },
-      { id: 'pqsatel', category: 'intrusion,access', name: 'SATEL INTEGRA', vendor: 'SATEL', description: 'INTEGRA / INTEGRA Plus panels via INT-RS or ETHM Function 2 — partitions, zones, outputs and switches, CA-64 DR/SR access doors with readers, panel event history and user upload.', capabilities: ['timeSync', 'partitions', 'outputs', 'access', 'event-history'] },
-      { id: 'pqschrack', category: 'fire', name: 'Schrack Integral ISP-IP', vendor: 'Schrack Seconet', description: 'Schrack Seconet Integral IP fire panels via native ISP-IP — live zone & detector states, panel reset/mute, day/night and intervention windows, acoustic outputs.', capabilities: ['fire-panel', 'fire-points', 'outputs'] },
-      { id: 'pqsiezaperidectplus', category: 'intrusion', name: 'Sieza Peridect+', vendor: 'Sieza', inDevelopment: true, prerelease: true, description: 'In development. Sieza Peridect+ perimeter vibration detection - HTTP API for PSIM systems 3.1.1.2.', capabilities: ['timeSync', 'partitions', 'outputs'] },
-      { id: 'pqsuprema', category: 'access', name: 'Suprema BioStation 3', vendor: 'Suprema', description: 'BioStation 3 face + card terminals via the Suprema G-SDK gateway — biometric enrollment, door I/O, schedules and historical event recovery.', capabilities: ['timeSync', 'biometric', 'access'] },
-      { id: 'pqtailscale', category: 'module', name: 'Tailscale', vendor: 'Tailscale Inc.', description: 'Joins this PQ install to your Tailscale tailnet and exposes the front door to authorised tailnet users. Outbound-only, no open ports.', capabilities: [] },
-      { id: 'pqtechfass', category: 'access', name: 'TECH FASS APS mini Plus', vendor: 'TECH FASS s.r.o.', description: 'APS mini Plus controllers over an RS485-to-TCP gateway — card and PIN readers, logical doors, relay outputs and archived access events.', capabilities: ['access', 'outputs'] },
-      { id: 'pqtray', category: 'module', name: 'Tray', vendor: 'Protequ', description: 'Incident tray app for Windows, Android and iPhone: collapses operator windows and shows Protequ, and notifies operators\' phones, when an incident occurs', capabilities: [] },
-      { id: 'pqtruvision', category: 'cctv', name: 'TruVision CCTV', vendor: 'TruVision (Carrier)', description: 'TruVision (Carrier / Interlogix) NVRs and cameras via ISAPI REST — live & playback streaming, PTZ presets, alarm I/O, motion & analytics events.', capabilities: ['timeSync', 'rtsp', 'ptz'] },
+      { id: 'pqdominus', categories: ['intrusion', 'access'], name: 'Abbas Dominus 3', vendor: 'Abbas', description: 'Dominus3 hybrid intrusion + access platform via the Outdom2 SDK — subsystems, concentrators, detectors, keypads, doors and relay outputs.', capabilities: ['partitions', 'access'] },
+      { id: 'pqdominusmillenium', categories: ['intrusion'], name: 'Abbas Dominus Millenium', vendor: 'Abbas', inDevelopment: true, prerelease: true, description: 'Dominus Millenium intrusion and access panels over the DomiLine protocol through a network converter — subsystems, bus lines, modules, detectors, outputs, readers and doors.', capabilities: ['timeSync', 'partitions', 'outputs'] },
+      { id: 'pqademco', categories: ['intrusion', 'access'], name: 'Ademco Galaxy Smart', vendor: 'Honeywell Ademco', description: 'Galaxy Smart intrusion panel with on-bus card readers, keypads and DCM doors — partitions, zones, outputs and access control over a single TCP link.', capabilities: ['timeSync', 'partitions', 'access'] },
+      { id: 'pqaxis', categories: ['cctv'], name: 'Axis Camera', vendor: 'Axis', inDevelopment: true, prerelease: true, description: 'Axis network cameras via VAPIX: live and recorded RTSP, snapshots, and license-plate access.', capabilities: ['rtsp', 'access'] },
+      { id: 'pqaxxonone', categories: ['cctv'], name: 'Axxon One', vendor: 'AxxonSoft', description: 'AxxonSoft Axxon One VMS via its HTTP API: camera and camera-group discovery, live video through RTSP, snapshots, camera events and PQ-side arming of camera groups. PTZ, presets and archive playback are built from the vendor document, not yet verified on a device.', capabilities: ['rtsp', 'partitions', 'analytics', 'ptz'] },
+      { id: 'pqcctvsim', categories: ['cctv'], name: 'CCTV Simulator', vendor: 'Protequ', demo: true, description: 'Virtual NVR with cameras and channels that generates motion, recording, streaming, quality and analytics events on a schedule — for demos and UI testing.', capabilities: ['ptz', 'analytics'] },
+      { id: 'pqdahua', categories: ['cctv'], name: 'Dahua CCTV/NVR', vendor: 'Dahua Technology', description: 'Dahua NVRs, PoE cameras and ANPR cameras via Dahua HTTP CGI v3.98 — Digest auth, live RTSP, playback, PTZ, snapshots, alarm outputs, licence-plate allow-list synchronisation and plate-read access events.', capabilities: ['timeSync', 'rtsp', 'ptz', 'outputs', 'access'] },
+      { id: 'pqbackup', categories: ['module'], name: 'DB Backup', vendor: 'Protequ', description: 'Scheduled PostgreSQL backup & restore for PQ', capabilities: [] },
+      { id: 'pqhanwha', categories: ['cctv'], name: 'Hanwha CCTV', vendor: 'Hanwha Vision', description: 'Hanwha Wisenet cameras/NVRs via native SUNAPI (stw-cgi HTTP Digest) — live & playback streaming, PTZ presets, alarm I/O, motion & analytics events (with object class), analytics arm/disarm.', capabilities: ['timeSync', 'rtsp', 'ptz'] },
+      { id: 'pqhidaero', categories: ['access'], name: 'HID Aero', vendor: 'HID Global', description: 'X1100 intelligent controller with X100/X200/X300 SIO modules — OSDP & Wiegand readers, monitor & control points, anti-passback, TLS and AES-encrypted RS-485.', capabilities: ['timeSync', 'firmware', 'access', 'osdp'] },
+      { id: 'pqhidamico', categories: ['access'], name: 'HID Amico', vendor: 'HID Global', description: 'HID Amico VL35LF and VL70LF facial-recognition access terminals over their HTTP/JSON API — face, card, PIN and QR identification, terminal and EAM door relays, alarm zones and inputs. Faces are enrolled once and uploaded to every reader the person may use.', capabilities: ['timeSync', 'access', 'biometric'] },
+      { id: 'pqhikvision', categories: ['cctv'], name: 'Hikvision CCTV', vendor: 'Hikvision Digital Technology', description: 'NVRs and DeepinMind cameras via Hikvision ISAPI REST — live & playback streaming, PTZ presets, alarm I/O, motion & analytics events.', capabilities: ['timeSync', 'rtsp', 'ptz'] },
+      { id: 'pqmbsecure', categories: ['intrusion'], name: 'Honeywell MB-Secure', vendor: 'Honeywell', inDevelopment: true, prerelease: true, description: 'In development. Honeywell MB-Secure panels over their ISOM interface — partitions, detector groups, inputs, outputs, doors and card readers — with persons, cards and PINs managed through the IQ MultiAccess server.', capabilities: ['timeSync', 'partitions', 'outputs', 'access'] },
+      { id: 'pqhoneywell', categories: ['intrusion'], name: 'Honeywell Vista', vendor: 'Honeywell', description: 'Vista 128BPT and 250BPT alarm panels over RS232 to TCP — ASCII line protocol, 8 partitions, up to 250 zones, keypad and output control.', capabilities: ['timeSync', 'partitions', 'outputs'] },
+      { id: 'pqjablotron', categories: ['intrusion'], name: 'Jablotron JA-121T', vendor: 'Jablotron Alarms', description: 'JA-101K / JA-103K / JA-107K central units via the JA-121T RS-485 to TCP bridge — push events, arming, PG outputs and peripheral state.', capabilities: ['partitions', 'outputs'] },
+      { id: 'pqlitesmhu', categories: ['fire'], name: 'LITES MHU116/117', vendor: 'LITES Liberec', inDevelopment: true, description: 'In development. LITES MHU116/MHU117 fire alarm control panel (EPS) — native protocol v1.13.', capabilities: ['fire-panel', 'fire-points', 'event-history'] },
+      { id: 'pqmigration', categories: ['module'], name: 'Migration', vendor: 'Protequ', inDevelopment: true, prerelease: true, description: 'Migration from other access control systems into PQ', capabilities: [] },
+      { id: 'pqmilestone', categories: ['cctv'], name: 'Milestone VMS', vendor: 'Milestone', description: 'Milestone XProtect via Open Network Bridge: live/VOD RTSP, snapshots, PTZ.', capabilities: ['rtsp', 'ptz'] },
+      { id: 'pqmonitor', categories: ['module'], name: 'Monitoring & Visualization', vendor: 'Protequ', description: 'Centralized monitoring and visualization dashboard for PQ', capabilities: [] },
+      { id: 'pqparadox', categories: ['intrusion', 'access'], name: 'Paradox EVO', vendor: 'Paradox Security', description: 'EVO48 / EVO192 panels via IP150+ module — AES-128 encrypted TCP, buffered event log, partitions, zones, PGM outputs and bus modules.', capabilities: ['timeSync', 'partitions', 'outputs'] },
+      { id: 'pq-tools', categories: ['module'], name: 'PQ SDK Tooling', vendor: 'Protequ', description: 'Tools for developing, certifying and documenting PQ adapters.', capabilities: [] },
+      { id: 'pqsatel', categories: ['intrusion', 'access'], name: 'SATEL INTEGRA', vendor: 'SATEL', description: 'INTEGRA / INTEGRA Plus panels via INT-RS or ETHM Function 2 — partitions, zones, outputs and switches, CA-64 DR/SR access doors with readers, panel event history and user upload.', capabilities: ['timeSync', 'partitions', 'outputs', 'access', 'event-history'] },
+      { id: 'pqschrack', categories: ['fire'], name: 'Schrack Integral ISP-IP', vendor: 'Schrack Seconet', description: 'Schrack Seconet Integral IP fire panels via native ISP-IP — live zone & detector states, panel reset/mute, day/night and intervention windows, acoustic outputs.', capabilities: ['fire-panel', 'fire-points', 'outputs'] },
+      { id: 'pqsiezaperidectplus', categories: ['intrusion'], name: 'Sieza Peridect+', vendor: 'Sieza', inDevelopment: true, prerelease: true, description: 'In development. Sieza Peridect+ perimeter vibration detection - HTTP API for PSIM systems 3.1.1.2.', capabilities: ['timeSync', 'partitions', 'outputs'] },
+      { id: 'pqsuprema', categories: ['access'], name: 'Suprema BioStation 3', vendor: 'Suprema', description: 'BioStation 3 face + card terminals via the Suprema G-SDK gateway — biometric enrollment, door I/O, schedules and historical event recovery.', capabilities: ['timeSync', 'biometric', 'access'] },
+      { id: 'pqtailscale', categories: ['module'], name: 'Tailscale', vendor: 'Tailscale Inc.', description: 'Joins this PQ install to your Tailscale tailnet and exposes the front door to authorised tailnet users. Outbound-only, no open ports.', capabilities: [] },
+      { id: 'pqtechfass', categories: ['access'], name: 'TECH FASS APS mini Plus', vendor: 'TECH FASS s.r.o.', description: 'APS mini Plus controllers over an RS485-to-TCP gateway — card and PIN readers, logical doors, relay outputs and archived access events.', capabilities: ['access', 'outputs'] },
+      { id: 'pqtray', categories: ['module'], name: 'Tray', vendor: 'Protequ', description: 'Incident tray app for Windows, Android and iPhone: collapses operator windows and shows Protequ, and notifies operators\' phones, when an incident occurs', capabilities: [] },
+      { id: 'pqtruvision', categories: ['cctv'], name: 'TruVision CCTV', vendor: 'TruVision (Carrier)', description: 'TruVision (Carrier / Interlogix) NVRs and cameras via ISAPI REST — live & playback streaming, PTZ presets, alarm I/O, motion & analytics events.', capabilities: ['timeSync', 'rtsp', 'ptz'] },
     ];
 
     // Presentation metadata per registry category. Categories present in the
@@ -521,7 +522,7 @@
 
     // Build the ordered list of categories that actually have adapters.
     const categories = (() => {
-      const present = [...new Set(adapters.map(a => a.category))];
+      const present = [...new Set(adapters.flatMap(a => a.categories))];
       const ordered = categoryOrder.filter(k => present.includes(k));
       const extra = present.filter(k => !categoryOrder.includes(k));
       return [...ordered, ...extra].map(key => ({
@@ -561,7 +562,7 @@
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
 
-    function renderCard(a) {
+    function renderCard(a, category) {
       const chips = (a.capabilities || []).map(c => {
         const meta = capLabels[c];
         if (!meta) return '';
@@ -569,9 +570,9 @@
       }).join('');
 
       return `
-        <article class="card" data-category="${escapeHtml(a.category)}">
+        <article class="card" data-category="${escapeHtml(category)}">
           <div class="card-top">
-            <div class="icon-tile">${catIcon(a.category)}</div>
+            <div class="icon-tile">${catIcon(category)}</div>
             <div class="card-title">
               <span class="vendor">${escapeHtml(a.vendor)}</span>
               <h3>${escapeHtml(a.name)}</h3>
@@ -599,7 +600,7 @@
         a.demo ? 'demo simulator' : '',
         a.prerelease ? 'prerelease pre-release beta rc' : '',
         a.inDevelopment ? 'in development developing wip' : '',
-        a.category,
+        ...a.categories,
       ].join(' ').toLowerCase();
       // Multi-word AND search
       return needle.split(/\s+/).filter(Boolean).every(t => haystack.includes(t));
@@ -608,7 +609,7 @@
     function renderSections() {
       const root = document.getElementById('sections');
       const filtered = adapters.filter(a =>
-        (activeFilter === 'all' || activeFilter === a.category) &&
+        (activeFilter === 'all' || a.categories.includes(activeFilter)) &&
         matchesQuery(a, searchQuery)
       );
 
@@ -616,7 +617,7 @@
       const queryCounts = adapters.reduce((m, a) => {
         if (!matchesQuery(a, searchQuery)) return m;
         m.all = (m.all || 0) + 1;
-        m[a.category] = (m[a.category] || 0) + 1;
+        a.categories.forEach(c => { m[c] = (m[c] || 0) + 1; });
         return m;
       }, {});
       document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -634,7 +635,8 @@
       }
 
       root.innerHTML = categories.map(c => {
-        const list = filtered.filter(a => a.category === c.key);
+        if (activeFilter !== 'all' && activeFilter !== c.key) return '';
+        const list = filtered.filter(a => a.categories.includes(c.key));
         if (!list.length) return '';
         return `
           <section class="section" data-section="${escapeHtml(c.key)}">
@@ -643,7 +645,7 @@
               <span class="desc">${escapeHtml(c.desc)}</span>
             </header>
             <div class="grid">
-              ${list.map(renderCard).join('')}
+              ${list.map(a => renderCard(a, c.key)).join('')}
             </div>
           </section>
         `;
