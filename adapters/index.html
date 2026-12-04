@@ -308,8 +308,15 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
+    /* Badges stack one under another, right-aligned in the card. */
+    .badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .badge-demo {
-      align-self: flex-start;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -321,7 +328,6 @@
       border-radius: 999px;
     }
     .badge-prerelease {
-      align-self: flex-start;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -334,7 +340,6 @@
       white-space: nowrap;
     }
     .badge-in-dev {
-      align-self: flex-start;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -569,6 +574,12 @@
         return `<span class="chip">${icons[meta.icon] || ''}${escapeHtml(meta.label)}</span>`;
       }).join('');
 
+      const badges = [
+        a.prerelease ? '<span class="badge-prerelease">Pre-release</span>' : '',
+        a.inDevelopment ? '<span class="badge-in-dev">In development</span>' : '',
+        a.demo ? '<span class="badge-demo">Demo</span>' : '',
+      ].join('');
+
       return `
         <article class="card" data-category="${escapeHtml(category)}">
           <div class="card-top">
@@ -577,9 +588,7 @@
               <span class="vendor">${escapeHtml(a.vendor)}</span>
               <h3>${escapeHtml(a.name)}</h3>
             </div>
-            ${a.prerelease ? '<span class="badge-prerelease">Pre-release</span>' : ''}
-            ${a.inDevelopment ? '<span class="badge-in-dev">In development</span>' : ''}
-            ${a.demo ? '<span class="badge-demo">Demo</span>' : ''}
+            ${badges ? `<div class="badges">${badges}</div>` : ''}
           </div>
           <p class="card-desc">${escapeHtml(a.description)}</p>
           <div class="chips">${chips}</div>
