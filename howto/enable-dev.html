@@ -385,7 +385,7 @@
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.3 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.3a2 2 0 0 0-3.4 0Z"/></svg></div>
         <div class="body">
           <p><strong>Never enable this in production.</strong></p>
-          <p>The <code>nats-dev</code> proxy publishes NATS on <code>0.0.0.0</code> — reachable from anywhere on the LAN — using the shared <code>pq-master</code> / <code>pq-master</code> credentials. The <code>dev-gateway</code> sidecar opens the Internal API, the go2rtc API and the Keycloak admin console to anyone who can reach the front door. <code>InternalApi__AllowExternal</code>, if you ever need it, bypasses the IP-based protection in front of <code>/Internal/*</code>. Only do this on a development box you control.</p>
+          <p>The <code>nats-dev</code> proxy publishes NATS on <code>0.0.0.0</code> — reachable from anywhere on the LAN — for anyone who knows the NATS user and password that all adapters share. The <code>dev-gateway</code> sidecar opens the Internal API, the go2rtc API and the Keycloak admin console to anyone who can reach the front door. <code>InternalApi__AllowExternal</code>, if you ever need it, bypasses the IP-based protection in front of <code>/Internal/*</code>. Only do this on a development box you control.</p>
         </div>
       </div>
     </section>
@@ -493,7 +493,7 @@ docker compose --profile dev up -d</code></div>
               <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.3 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.3a2 2 0 0 0-3.4 0Z"/></svg></div>
               <div class="body">
                 <p><strong>This does not survive a redeploy.</strong></p>
-                <p>A standalone <code>docker run</code> container isn't part of the compose stack, so <code>docker compose down</code> — or any redeploy — doesn't restart it. Re-run the commands above afterwards. It publishes NATS on <code>0.0.0.0</code> (LAN-reachable) with the shared <code>pq-master</code> / <code>pq-master</code> credentials.</p>
+                <p>A standalone <code>docker run</code> container isn't part of the compose stack, so <code>docker compose down</code> — or any redeploy — doesn't restart it. Re-run the commands above afterwards. It publishes NATS on <code>0.0.0.0</code> (LAN-reachable) for anyone who knows the NATS user and password.</p>
               </div>
             </div>
           </div>
@@ -516,8 +516,9 @@ docker compose --profile dev up -d</code></div>
             <h3>Configure your adapter</h3>
             <p>There's no repo checkout to run the setup script from, so hand-write <code>~/.pq/adapter-dev.json</code>:</p>
             <div class="cmd multi"><code>{
-  "Mq": { "Host": "localhost:4222", "User": "pq-master", "Password": "pq-master" }
+  "Mq": { "Host": "localhost:4222", "User": "&lt;nats-user&gt;", "Password": "&lt;nats-password&gt;" }
 }</code></div>
+            <p>Both values are in <code>.env</code> of the installation (<code>C:\ProgramData\Pq\compose\.env</code> on Windows, <code>/opt/pq/compose/.env</code> on Linux): the user is <code>MASTER_USER</code>, the password is <code>NATS_PASSWORD</code>. If <code>NATS_PASSWORD</code> is missing or empty (an older installation), the password is <code>MASTER_PASSWORD</code>. Only an administrator (on Linux root) or the account that runs Docker Desktop can read the file.</p>
             <p>Then set <code>OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317</code> as a persistent user environment variable, so adapter logs flow to Grafana.</p>
           </div>
         </article>

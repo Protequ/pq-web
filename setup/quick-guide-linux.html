@@ -526,7 +526,7 @@ sudo ./run.sh -- --all</code></div>
           <div class="step-body">
             <h3>Done!</h3>
             <p>The installer prints the URL. Verify the stack and open the UI:</p>
-            <div class="cmd"><code>docker compose -f /opt/pq/compose/docker-compose.yml ps</code></div>
+            <div class="cmd"><code>sudo docker compose -f /opt/pq/compose/docker-compose.yml ps</code></div>
             <div class="caption">
               <p>Open <a href="https://localhost/" rel="noopener">https://&lt;host&gt;:&lt;port&gt;/</a> in a browser and log in.</p>
               <p>The browser shows a one-time certificate warning (self-signed) — click <strong>Advanced</strong> → <strong>Proceed</strong> to get in. To remove it permanently, see <strong>Trust the certificate</strong> below.</p>
@@ -605,17 +605,19 @@ sudo ./run.sh -- --all</code></div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
         Licensing
       </h2>
-      <p class="sub">The platform installs unlicensed. Until you activate it, the core runs but no adapter does.</p>
+      <p class="sub">A new installation runs as a 7-day trial. After that it needs a licence: without one the core runs but no adapter does.</p>
+
+      <p>The trial starts with the first start of the server. Every adapter runs, up to these totals for the whole installation: 10 readers, 10 cameras, 2 analytics cameras, 50 intrusion detectors and 50 fire detectors. A panel or controller whose devices exceed a total does not start at all (<code>LicenseCapacityExceeded</code>).</p>
 
       <div class="callout">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.3 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.3a2 2 0 0 0-3.4 0Z"/></svg></div>
         <div class="body">
-          <p><strong>What an unlicensed system looks like &#8212; so you don&#8217;t chase the wrong fault.</strong></p>
+          <p><strong>What a system without a licence looks like after the trial &#8212; so you don&#8217;t chase the wrong fault.</strong></p>
           <p>The front door, the web UI and the login all work normally. Every adapter is refused at registration and restarts in a loop, and <code>docker logs server</code> shows:</p>
         </div>
       </div>
       <div class="cmd"><code>[LICDBG] Adapter registration rejected by license. Adapter=&#8230;, Code=LicenseNotOperational</code></div>
-      <p class="note">That is the normal state of a freshly installed system, not a failed install. Activate before you start suspecting the images or the network.</p>
+      <p class="note">After the trial this is the expected state of an unlicensed system. On a new installation it is not: open <code>https://&lt;host&gt;:&lt;port&gt;/licensing</code> and check the state there.</p>
 
       <h3 style="margin-top:28px">Online activation &#8212; the short way</h3>
       <div class="callout">
@@ -722,7 +724,7 @@ sudo ./run.sh -- --all</code></div>
       </table>
 
       <div class="meta-files">
-        <div class="row-line"><strong>Logs</strong><span>— streamed by the installer; container logs via</span><code>docker compose logs</code></div>
+        <div class="row-line"><strong>Logs</strong><span>— streamed by the installer; container logs via</span><code>sudo docker compose -f /opt/pq/compose/docker-compose.yml logs</code></div>
         <div class="row-line"><strong>Config files</strong><span>—</span><code>/opt/pq/compose/</code></div>
       </div>
     </section>
